@@ -41,7 +41,7 @@
   }
   function attach(inp){
     if(inp.getAttribute('data-ac'))return;inp.setAttribute('data-ac','1');
-    var isFrom=inp.name==='from';
+    var isFrom=inp.name==='from'||inp.getAttribute('data-dir')==='from';
     var wrap=inp.parentNode;if(getComputedStyle(wrap).position==='static')wrap.style.position='relative';
     var ul=document.createElement('ul');ul.className='ac-list';ul.setAttribute('role','listbox');ul.hidden=true;
     var id='ac'+Math.random().toString(36).slice(2,7);ul.id=id;wrap.appendChild(ul);
@@ -82,6 +82,7 @@
       else if(e.key==='Escape'){close()}
     });
   }
-  function init(){document.querySelectorAll('input[name="from"],input[name="to"]').forEach(attach)}
+  function init(){document.querySelectorAll('input[name="from"],input[name="to"],input.ac-in').forEach(attach)}
+  window.ffAC=attach;
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
